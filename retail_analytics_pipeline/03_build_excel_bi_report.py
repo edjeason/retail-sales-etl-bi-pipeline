@@ -284,8 +284,20 @@ def build_report() -> None:
         "data_labels": {"value": True, "num_format": "$#,##0;($#,##0)", "font": {"name": FONT, "size": 8.5, "bold": True, "color": INK}},
     })
     ch2.set_title({"name": "Net Profit by Discount Tier (The 20% Cliff)", "name_font": {"name": FONT, "size": 10.5, "bold": True, "color": INK}})
-    ch2.set_x_axis({"num_format": "$#,##0", "line": {"none": True}, "major_gridlines": {"visible": True, "line": {"color": RULE}}, "num_font": {"name": FONT, "size": 8.5, "color": MUTED}})
-    ch2.set_y_axis({"line": {"color": RULE_DARK}, "num_font": {"name": FONT, "size": 8.5, "color": INK}})
+    # In xlsxwriter bar charts, x_axis = Value axis (horizontal), y_axis = Category axis (vertical)
+    ch2.set_x_axis({
+        "min": -200000, "max": 400000, "major_unit": 100000,
+        "num_format": "$#,##0;($#,##0);$0",
+        "line": {"none": True},
+        "major_gridlines": {"visible": True, "line": {"color": RULE}},
+        "num_font": {"name": FONT, "size": 8.5, "color": MUTED},
+    })
+    ch2.set_y_axis({
+        "label_position": "low",
+        "reverse": True,
+        "line": {"color": RULE_DARK},
+        "num_font": {"name": FONT, "size": 8.5, "color": INK},
+    })
     ch2.set_legend({"none": True})
     ch2.set_chartarea({"border": {"none": True}, "fill": {"color": WHITE}})
     ch2.set_plotarea({"border": {"none": True}, "fill": {"color": WHITE}})
